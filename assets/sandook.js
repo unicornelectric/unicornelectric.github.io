@@ -400,6 +400,7 @@
             setTimeout(function () { URL.revokeObjectURL(u); }, 20000);
             val.textContent = o.j.recovery_key;
             box.hidden = false;
+            if (remind) remind.hidden = true;
             st.textContent = 'नक़ल उतर गई — ' + o.j.entries + ' प्रविष्टियाँ, ' + Math.round(o.j.bytes / 1024) + ' KB. ' +
               'अब नीचे दी चाबी अलग जगह रख लीजिए.';
           });
