@@ -311,8 +311,8 @@
                 else box.innerHTML = '<audio controls preload="metadata" src="' + u + '"></audio>';
               });
             } else {
-              openSealed(e).then(function (_, blobUrl) {
-                if (!blobUrl) return;
+              openSealed(e).then(function (blobUrl) {
+                if (!blobUrl || typeof blobUrl !== 'string') return;
                 if (e.kind === 'photo') box.innerHTML = '<img src="' + blobUrl + '" alt="">';
                 else box.innerHTML = '<audio controls src="' + blobUrl + '"></audio>';
               });
