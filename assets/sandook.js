@@ -162,7 +162,11 @@
       el('aud').click();
       return;
     }
-    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+    var mic = Promise.race([
+      navigator.mediaDevices.getUserMedia({ audio: true }),
+      new Promise(function (_, rej) { setTimeout(function () { rej(new Error('timeout')); }, 6000); })
+    ]);
+    mic.then(function (stream) {
       chunks = [];
       var mime = window.MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : '';
       recorder = mime ? new MediaRecorder(stream, { mimeType: mime, audioBitsPerSecond: 32000 }) : new MediaRecorder(stream);
