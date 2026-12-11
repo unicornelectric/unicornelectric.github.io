@@ -101,7 +101,13 @@
         उसे खोलने के लिए न यह वेबसाइट चाहिए, न कोई ऐप.</p>
 
         <button id="exp-btn" class="btn btn-gold" type="button">नक़ल उतारिए</button>
+        <div id="exp-confirm" class="exp-confirm" hidden>
+          <p>यह नक़ल इसी खाते के संदूक की बनेगी. उतारनी है?</p>
+          <button id="exp-yes" class="btn btn-gold btn-sm" type="button">हाँ, उतारिए</button>
+          <button id="exp-no" class="btn btn-ghost btn-sm" type="button">नहीं</button>
+        </div>
         <p class="hint" id="exp-status" role="status"></p>
+        <p class="hint exp-remind" id="exp-remind" hidden></p>
 
         <div id="exp-key" class="exp-key" hidden>
           <p class="exp-key-label">रिकवरी चाबी — इसे ज़िप से अलग रखिए</p>

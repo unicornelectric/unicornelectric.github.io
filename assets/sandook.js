@@ -370,12 +370,20 @@
   /* ---------- private export ---------- */
   (function () {
     var btn = el('exp-btn'), st = el('exp-status'), box = el('exp-key'), val = el('exp-key-val'), cp = el('exp-copy');
+    var ask = el('exp-confirm'), yes = el('exp-yes'), no = el('exp-no'), remind = el('exp-remind');
     if (!btn) return;
-    btn.addEventListener('click', function () {
+    if (ask) {
+      btn.addEventListener('click', function () { ask.hidden = false; btn.hidden = true; });
+      if (no) no.addEventListener('click', function () { ask.hidden = true; btn.hidden = false; });
+      if (yes) yes.addEventListener('click', function () { ask.hidden = true; btn.hidden = false; run(); });
+    } else {
+      btn.addEventListener('click', run);
+    }
+    function run() {
       btn.disabled = true;
       st.textContent = 'नक़ल तैयार हो रही है...';
       box.hidden = true;
-      api('/functions/v1/capsule-export', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })
+      api('/functions/v1/capsule-export', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ confirm: true }) })
         .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j || {} }; }); })
         .then(function (o) {
           btn.disabled = false;
@@ -397,7 +405,26 @@
           });
         })
         .catch(function () { btn.disabled = false; st.textContent = 'अभी नक़ल नहीं बन पाई. दोबारा कोशिश कीजिए.'; });
-    });
+    }
+    if (remind) {
+      api('/rest/v1/capsule_exports?select=last_at')
+        .then(function (r) { return r.ok ? r.json() : []; })
+        .then(function (rows) {
+          if (!rows || !rows.length) {
+            remind.textContent = 'अभी तक अपनी नक़ल नहीं उतारी. एक बार उतार कर अपने पास रख लीजिए.';
+            remind.hidden = false;
+            return;
+          }
+          var days = (Date.now() - new Date(rows[0].last_at).getTime()) / 86400000;
+          if (days > 90) {
+            remind.textContent = 'पिछली नक़ल कुछ महीने पहले उतरी थी. एक नई नक़ल रख लीजिए.';
+            remind.hidden = false;
+          } else {
+            remind.hidden = true;
+          }
+        })
+        .catch(function () {});
+    }
     if (cp) cp.addEventListener('click', function () {
       var t = val.textContent || '';
       if (!t) return;
