@@ -358,3 +358,38 @@ section{position:relative}
 .adm-del{position:absolute;right:.45rem;bottom:.45rem;background:rgba(11,11,12,.86);border:1px solid rgba(244,239,230,.3);
   color:var(--ivory);font-family:var(--sans);font-size:.74rem;letter-spacing:.06em;padding:.4rem .65rem;border-radius:999px;cursor:pointer}
 .adm-del:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ---------- समय संदूक ---------- */
+.cap-compose{border:1px solid var(--line);border-radius:var(--r);padding:clamp(1.3rem,3.4vw,2.2rem);
+  background:radial-gradient(130% 120% at 50% -10%,rgba(203,176,133,.05),transparent 65%);display:grid;gap:1rem}
+.cap-lbl{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.cap-compose textarea{width:100%;min-height:120px;background:rgba(244,239,230,.035);border:1px solid rgba(244,239,230,.16);
+  color:var(--ivory);font-family:var(--sans);font-size:1rem;font-weight:300;line-height:1.6;padding:.9rem 1rem;
+  border-radius:var(--r);resize:vertical}
+.cap-compose textarea::placeholder{color:rgba(244,239,230,.32)}
+.cap-compose textarea:focus{outline:none;border-color:var(--gold);background:rgba(244,239,230,.06)}
+.cap-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.cap-file{position:relative;overflow:hidden;cursor:pointer}
+.cap-file input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.cap-seal{display:grid;gap:.6rem;padding-top:.4rem;border-top:1px solid var(--line-soft)}
+.cap-seal .hint{margin:0}
+.cap-actions{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-top:.2rem}
+.cap-empty{border:1px solid var(--line);border-radius:var(--r);padding:clamp(1.4rem,3.4vw,2.2rem);margin-top:1rem}
+.cap-first{color:var(--ivory);margin:0 0 .9rem}
+.cap-prompts{list-style:none;margin:0 0 1rem;padding:0;display:grid;gap:.6rem}
+.cap-prompts li{position:relative;padding-left:1.3rem;color:rgba(244,239,230,.8);font-size:.98rem}
+.cap-prompts li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:1px;background:var(--gold-2)}
+.cap-list{display:grid;gap:1rem;margin-top:1rem}
+.cap-item{border:1px solid var(--line-soft);border-radius:var(--r);padding:1.1rem 1.2rem;position:relative}
+.cap-item.sealed{border-color:var(--line);background:rgba(203,176,133,.04)}
+.cap-head{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;margin-bottom:.6rem}
+.cap-kind,.cap-badge{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.cap-badge{border:1px solid var(--line);border-radius:999px;padding:.2rem .6rem}
+.cap-when{font-size:.78rem;color:var(--muted-2)}
+.cap-body{white-space:pre-wrap;color:rgba(244,239,230,.9);margin:0}
+.cap-seal-note{color:var(--muted);font-size:.92rem;margin:0}
+.cap-media img{width:100%;height:auto;display:block;border-radius:var(--r)}
+.cap-media audio{width:100%;margin-top:.3rem}
+.cap-del{margin-top:.8rem;background:none;border:0;color:var(--muted-2);font-family:var(--sans);font-size:.78rem;
+  letter-spacing:.08em;text-transform:uppercase;padding:0;cursor:pointer;border-bottom:1px solid rgba(244,239,230,.18)}
+.cap-del:hover{color:var(--ivory)}
