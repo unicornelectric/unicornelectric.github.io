@@ -365,4 +365,5 @@
   var h = fromHash();
   if (h && h.error) { showSignin(); statusEl.textContent = 'यह लिंक पुराना हो गया. नया लिंक भेजिए.'; }
   else { if (h && h.access_token) save(h); if (session()) showPanel(); else showSignin(); }
+  window.UECapsule = { B: B, api: api, token: token };
 })();
