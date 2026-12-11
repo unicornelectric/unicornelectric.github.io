@@ -379,9 +379,12 @@
         .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j || {} }; }); })
         .then(function (o) {
           btn.disabled = false;
-          if (o.s !== 200 || !o.j.url) { st.textContent = 'अभी नक़ल नहीं बन पाई. दोबारा कोशिश कीजिए.'; return; }
+          if (o.s !== 200 || (!o.j.zip_b64 && !o.j.url)) { st.textContent = 'अभी नक़ल नहीं बन पाई. दोबारा कोशिश कीजिए.'; return; }
           var name = 'samay-sandook-' + new Date().toISOString().slice(0, 10) + '.zip';
-          return fetch(o.j.url).then(function (r) { return r.blob(); }).then(function (blob) {
+          var got = o.j.zip_b64
+            ? Promise.resolve(new Blob([unb64(o.j.zip_b64)], { type: 'application/zip' }))
+            : fetch(o.j.url).then(function (r) { return r.blob(); });
+          return got.then(function (blob) {
             var u = URL.createObjectURL(blob);
             var a = document.createElement('a');
             a.href = u; a.download = name;
