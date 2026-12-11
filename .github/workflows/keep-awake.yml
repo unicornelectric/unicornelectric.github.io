@@ -1,9 +1,9 @@
-# Keeps the free Supabase project from pausing for inactivity.
-# One real REST request a day is enough; it touches no user data.
+# Keeps the free Supabase project from pausing for inactivity, and keeps itself armed.
 name: keep-awake
 on:
   schedule:
-    - cron: "43 2 * * *"
+    - cron: "43 2 * * *"      # daily: one request to the project
+    - cron: "23 2 1 * *"      # monthly: commit a line so GitHub does not disable this schedule
   workflow_dispatch:
 permissions: {}
 jobs:
@@ -20,3 +20,20 @@ jobs:
           echo "HTTP $code"
           head -c 200 /tmp/out.json || true
           test "$code" = "200"
+  touch:
+    # GitHub disables scheduled workflows after 60 quiet days in a public repo.
+    # This monthly commit is that activity.
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '23 2 1 * *'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Commit a timestamp
+        run: |
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > .github/keepalive.txt
+          git config user.name "keep-awake"
+          git config user.email "keep-awake@users.noreply.github.com"
+          git add .github/keepalive.txt
+          git commit -m "keep-alive tick" || exit 0
+          git push
