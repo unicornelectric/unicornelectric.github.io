@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://unicorn-electric.surge.sh/sitemap.xml
