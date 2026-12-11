@@ -366,4 +366,42 @@
   if (h && h.error) { showSignin(); statusEl.textContent = 'यह लिंक पुराना हो गया. नया लिंक भेजिए.'; }
   else { if (h && h.access_token) save(h); if (session()) showPanel(); else showSignin(); }
   window.UECapsule = { B: B, api: api, token: token };
+
+  /* ---------- private export ---------- */
+  (function () {
+    var btn = el('exp-btn'), st = el('exp-status'), box = el('exp-key'), val = el('exp-key-val'), cp = el('exp-copy');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      btn.disabled = true;
+      st.textContent = 'नक़ल तैयार हो रही है...';
+      box.hidden = true;
+      api('/functions/v1/capsule-export', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })
+        .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j || {} }; }); })
+        .then(function (o) {
+          btn.disabled = false;
+          if (o.s !== 200 || !o.j.url) { st.textContent = 'अभी नक़ल नहीं बन पाई. दोबारा कोशिश कीजिए.'; return; }
+          var name = 'samay-sandook-' + new Date().toISOString().slice(0, 10) + '.zip';
+          return fetch(o.j.url).then(function (r) { return r.blob(); }).then(function (blob) {
+            var u = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = u; a.download = name;
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(function () { URL.revokeObjectURL(u); }, 20000);
+            val.textContent = o.j.recovery_key;
+            box.hidden = false;
+            st.textContent = 'नक़ल उतर गई — ' + o.j.entries + ' प्रविष्टियाँ, ' + Math.round(o.j.bytes / 1024) + ' KB. ' +
+              'अब नीचे दी चाबी अलग जगह रख लीजिए.';
+          });
+        })
+        .catch(function () { btn.disabled = false; st.textContent = 'अभी नक़ल नहीं बन पाई. दोबारा कोशिश कीजिए.'; });
+    });
+    if (cp) cp.addEventListener('click', function () {
+      var t = val.textContent || '';
+      if (!t) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(function () { cp.textContent = 'कॉपी हो गई'; setTimeout(function () { cp.textContent = 'कॉपी कीजिए'; }, 2000); });
+      }
+    });
+  })();
+
 })();

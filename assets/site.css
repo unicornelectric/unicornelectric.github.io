@@ -409,3 +409,11 @@ section{position:relative}
 .c56-form { display: flex; gap: .5rem; align-items: flex-end; }
 .c56-form textarea { flex: 1; min-height: 2.8rem; }
 @media (max-width: 560px) { .c56-form { flex-direction: column; align-items: stretch; } .c56-msg { max-width: 94%; } }
+
+/* private export */
+.exp { margin: .2rem 0 2.4rem; }
+.exp-key { border: 1px solid rgba(201,162,39,.4); background: rgba(201,162,39,.07); padding: .9rem 1rem; border-radius: 8px; margin: .9rem 0; }
+.exp-key-label { font-size: .82rem; letter-spacing: .04em; color: #e8d9a0; margin: 0 0 .5rem; text-transform: uppercase; }
+.exp-key-val { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1rem; line-height: 1.7; color: #f3ecd8; word-break: break-all; margin-bottom: .7rem; }
+.exp-where { font-size: .9rem; line-height: 1.7; color: #cfc9bb; border-top: 1px solid rgba(255,255,255,.08); padding-top: .8rem; margin-top: 1rem; }
+.exp-where strong { color: #e8d9a0; }
